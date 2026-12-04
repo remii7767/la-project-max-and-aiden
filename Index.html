@@ -1,0 +1,182 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>The Abandoned Hotel</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:#080b0a;color:#e7e5df;font-family:Georgia,'Times New Roman',serif;min-height:100vh}
+#intro{min-height:100vh;display:flex;align-items:center;justify-content:center;text-align:center;position:relative;overflow:hidden;background:linear-gradient(180deg,#07100f,#111916 55%,#030505)}
+.scene{position:absolute;inset:0;overflow:hidden;background:linear-gradient(#07100f 0%,#18211d 60%,#080a09 100%);animation:breath 8s ease-in-out infinite alternate}
+.scene:before{content:'';position:absolute;inset:0;background:radial-gradient(ellipse at 50% 60%,rgba(167,180,138,.15),transparent 50%),linear-gradient(90deg,rgba(0,0,0,.55),transparent 25%,transparent 75%,rgba(0,0,0,.65))}
+.hotel{position:absolute;bottom:7%;left:50%;transform:translateX(-50%);width:min(75vw,850px);height:72%;opacity:.72;filter:drop-shadow(0 0 22px #000)}
+.building{position:absolute;bottom:0;left:12%;width:76%;height:72%;background:linear-gradient(90deg,#151a18,#303631 45%,#181d1b);clip-path:polygon(10% 0,90% 0,100% 100%,0 100%);border-top:4px solid #59605a}
+.wing{position:absolute;bottom:0;width:24%;height:87%;background:linear-gradient(90deg,#171d1b,#353c36,#171b19);border:3px solid #111;}.wing.left{left:0;transform:skewY(5deg)}.wing.right{right:0;transform:skewY(-5deg)}
+.roof{position:absolute;top:0;left:4%;width:92%;height:20%;background:#101513;clip-path:polygon(0 60%,10% 0,90% 0,100% 60%,100% 100%,0 100%)}
+.windowgrid{position:absolute;inset:16% 14% 9%;display:grid;grid-template-columns:repeat(6,1fr);grid-template-rows:repeat(3,1fr);gap:12px}.window{background:linear-gradient(#060a09,#0a100e);border:3px solid #111917;box-shadow:inset 0 0 10px #000;animation:flicker 7s infinite}.window:nth-child(5n){background:#252c25;opacity:.25}.window:nth-child(7n){animation-delay:2s}
+.fog{position:absolute;bottom:-5%;height:38%;width:130%;left:-15%;background:radial-gradient(ellipse,rgba(170,180,165,.16),transparent 68%);filter:blur(15px);animation:fog 12s ease-in-out infinite alternate}.grain{position:absolute;inset:0;background:repeating-linear-gradient(0deg,transparent 0px,rgba(255,255,255,.02) 1px,transparent 3px);pointer-events:none}
+@keyframes breath{to{filter:brightness(1.14)}}@keyframes fog{to{transform:translateX(9%)}}@keyframes flicker{0%,94%,100%{opacity:.85}95%{opacity:.3}97%{opacity:.7}}
+.introcontent{position:relative;z-index:2;padding:2rem;background:rgba(0,0,0,.48);border:1px solid rgba(190,200,185,.17);box-shadow:0 0 50px #000;max-width:750px;margin:1rem}
+.introcontent h1{font-size:clamp(2rem,5vw,4rem);letter-spacing:.15em;text-transform:uppercase;margin:.2em 0;color:#e5e3d8;text-shadow:0 0 15px #6a7667}.byline{font-size:1.2rem;letter-spacing:.12em}.small{font:12px/1.5 Arial,sans-serif;color:#9caaa0;letter-spacing:.08em;margin-top:5px}.enter{margin-top:2.2rem;font-size:1.5rem;letter-spacing:.15em;text-transform:uppercase;cursor:pointer;border:1px solid #89978a;padding:14px 28px;background:rgba(20,30,25,.6);color:#eee;transition:.25s}.enter:hover{background:#89978a;color:#08100d;letter-spacing:.22em}
+#story{display:none;min-height:100vh;padding:24px;position:relative;background:radial-gradient(ellipse at center,#17201c,#080b09 80%)}.storybox{max-width:850px;margin:5vh auto;padding:clamp(22px,5vw,48px);background:rgba(7,11,9,.9);border:1px solid #475349;box-shadow:0 0 35px #000;position:relative}.topbar{display:flex;justify-content:space-between;align-items:center;margin-bottom:28px;font:14px Arial,sans-serif;color:#aab7aa;letter-spacing:.1em}.back{border:1px solid #667367;background:transparent;color:#ddd;padding:9px 15px;cursor:pointer}.back:hover{background:#667367}.page{text-align:right}.storytitle{text-align:center;letter-spacing:.12em;text-transform:uppercase;color:#cbd2c6;font-size:1.1rem;margin:0 0 25px}.text{font-size:clamp(1.05rem,2vw,1.35rem);line-height:1.8;white-space:pre-line}.choices{display:grid;gap:12px;margin-top:30px}.choice{background:#141d18;border:1px solid #657466;color:#e7e5df;text-align:left;padding:16px 18px;font:16px Georgia;cursor:pointer;transition:.2s}.choice:hover{background:#26352b;transform:translateY(-2px)}.ending{text-align:center;font-size:1.8rem;letter-spacing:.1em;margin:30px 0 10px;color:#d0d7c9}.thanks{text-align:center;margin-top:24px;color:#a9b7aa;letter-spacing:.15em;text-transform:uppercase;font-size:1rem}.hidden{display:none}
+.voicebtn{border:1px solid #667367;background:#18231d;color:#ddd;padding:10px 15px;cursor:pointer;font:14px Arial,sans-serif;margin:12px 6px 0 0}.voicebtn:hover{background:#667367;color:#fff}
+#warnScreen{display:none;min-height:100vh;padding:24px;align-items:center;justify-content:center;background:radial-gradient(ellipse at center,#17201c,#080b09 80%)}.warnbox{max-width:850px;padding:clamp(22px,5vw,48px);background:rgba(7,11,9,.9);border:1px solid #475349;box-shadow:0 0 35px #000;text-align:center}.warnbox p{font-size:clamp(1.05rem,2vw,1.35rem);line-height:1.8;white-space:pre-line}
+@media(max-width:600px){.hotel{width:95vw;height:65%}.windowgrid{gap:5px}.storybox{margin:2vh auto}.text{line-height:1.65}}
+
+/* Storm scene for the story */
+#story{overflow:hidden;background:#05080c;isolation:isolate}
+.stormscape{position:absolute;inset:0;z-index:0;overflow:hidden;pointer-events:none;background:linear-gradient(#050811 0%,#111a22 55%,#050709 100%)}
+.storybox{z-index:2;position:relative}
+.stormhotel{position:absolute;bottom:0;left:50%;transform:translateX(-50%);width:min(100vw,1000px);height:75%;opacity:.38;filter:drop-shadow(0 0 18px #000)}
+.stormhotel .building{height:65%;background:linear-gradient(90deg,#101419,#293039 45%,#11161b);border-top-color:#414a54}
+.stormhotel .wing{background:linear-gradient(90deg,#10151a,#293039,#11151a)}.stormhotel .roof{background:#0b1015}
+.stormhotel .window{background:#030609;border-color:#0c1116}.stormhotel .window:nth-child(5n){background:#39414a;opacity:.25}
+.rain{position:absolute;inset:0;overflow:hidden;opacity:.8}
+.raindrop{position:absolute;top:-15vh;width:2px;height:clamp(12px,2vh,25px);border-radius:2px;background:linear-gradient(transparent,rgba(205,226,255,.8));box-shadow:0 0 2px rgba(190,220,255,.4);animation:dropFall linear infinite;}
+@keyframes dropFall{to{transform:translate3d(var(--drift),115vh,0)}}
+.bat{position:absolute;font-size:clamp(25px,3.4vw,45px);filter:drop-shadow(2px 3px 1px #000);animation:batfly linear infinite;top:var(--top);left:-10%;animation-duration:var(--speed);animation-delay:var(--delay);transform-origin:center}
+.bat:nth-of-type(odd){filter:drop-shadow(1px 2px 2px #000) sepia(.2)}
+@keyframes batfly{0%{transform:translateX(-10vw) translateY(0) rotate(-10deg) scale(.9)}25%{transform:translateX(25vw) translateY(-35px) rotate(8deg) scale(1.1)}50%{transform:translateX(55vw) translateY(20px) rotate(-7deg)}75%{transform:translateX(85vw) translateY(-40px) rotate(12deg) scale(.95)}100%{transform:translateX(115vw) translateY(10px) rotate(-4deg)}}
+.lightning{position:absolute;inset:0;background:rgba(215,235,255,.7);opacity:0;z-index:3;pointer-events:none}
+.bolt{position:absolute;top:2%;left:54%;width:clamp(70px,13vw,150px);height:48vh;opacity:0;filter:drop-shadow(0 0 12px #c7e7ff);background:#e9f6ff;clip-path:polygon(54% 0,28% 42%,48% 42%,20% 100%,72% 52%,52% 52%,80% 0);z-index:4;transform:rotate(8deg)}
+.lightning.flash{animation:flashlight .65s ease-out}.bolt.flashbolt{animation:boltflash .65s ease-out}
+@keyframes flashlight{0%,100%{opacity:0}7%{opacity:.82}16%{opacity:.15}25%{opacity:.65}38%{opacity:.08}48%{opacity:.35}65%{opacity:0}}
+@keyframes boltflash{0%,100%{opacity:0}7%{opacity:1}20%{opacity:.25}30%{opacity:.95}50%{opacity:0}}
+
+.story-layout{display:grid;grid-template-columns:minmax(190px,.85fr) minmax(0,1.25fr);gap:26px;align-items:start}
+.picture-panel{min-width:0;position:sticky;top:24px}
+#pagePicture,
+.picture-placeholder{
+  width:100%;
+  aspect-ratio:4/5;
+  max-height:520px;
+  object-fit:cover;
+  border:1px solid #657466;
+  border-radius:8px;
+  background:#101713;
+  display:none;
+}
+.picture-placeholder{
+  align-items:center;
+  justify-content:center;
+  text-align:center;
+  padding:18px;
+  color:#91a092;
+  font:14px Arial,sans-serif;
+}
+#pagePicture.visible{
+  display:block;
+}
+.picture-placeholder.visible{
+  display:flex;
+}
+.story-copy{min-width:0}
+@media(max-width:650px){
+  .story-layout{grid-template-columns:1fr}
+  .picture-panel{position:static}
+  #pagePicture,
+  .picture-placeholder{
+    aspect-ratio:16/9;
+    max-height:300px;
+  }
+}
+</style></head>
+<body>
+<section id="intro"><div class="scene"><div class="hotel"><div class="roof"></div><div class="wing left"></div><div class="wing right"></div><div class="building"><div class="windowgrid"><i class="window"></i><i class="window"></i><i class="window"></i><i class="window"></i><i class="window"></i><i class="window"></i><i class="window"></i><i class="window"></i><i class="window"></i><i class="window"></i><i class="window"></i><i class="window"></i><i class="window"></i><i class="window"></i><i class="window"></i><i class="window"></i><i class="window"></i><i class="window"></i></div></div></div><div class="fog"></div><div class="grain"></div></div><div class="introcontent"><h1>The Abandoned Hotel</h1><div class="byline">Made By Max And Aiden</div><div class="small">Website made with AI.</div><button class="enter" onclick="showWarning()">Click To Enter</button></div></section>
+<section id="warnScreen"><main class="warnbox"><h2 class="storytitle">Warning</h2><p id="warningText">This is a choose your own adventure story where the story fully depends on you. Make the bad choice and you are dead, make the right choice, leads to victory. Good luck!</p><button class="voicebtn" onclick="speakText(document.getElementById('warningText').textContent)">🔊 Read Warning</button><button class="enter" onclick="continueToStory()">Continue</button></main></section>
+<section id="story"><div class="stormscape" aria-hidden="true"><div class="stormhotel"><div class="roof"></div><div class="wing left"></div><div class="wing right"></div><div class="building"><div class="windowgrid"><i class="window"></i><i class="window"></i><i class="window"></i><i class="window"></i><i class="window"></i><i class="window"></i><i class="window"></i><i class="window"></i><i class="window"></i><i class="window"></i><i class="window"></i><i class="window"></i><i class="window"></i><i class="window"></i><i class="window"></i><i class="window"></i><i class="window"></i><i class="window"></i></div></div></div><div class="rain" id="rainLayer"></div><div class="lightning" id="lightning"></div><div class="bolt" id="bolt"></div></div><main class="storybox"><div class="topbar"><button class="back" onclick="goBack()">← Back</button><div class="page" id="pageNum"></div></div><h2 class="storytitle">The Abandoned Hotel</h2><div class="story-layout">
+<div class="picture-panel">
+  <img id="pagePicture" alt="Picture for this story page">
+  <div id="picturePlaceholder" class="picture-placeholder">Add an image file beside this HTML file</div>
+</div>
+<div class="story-copy">
+  <div id="storyText" class="text"></div>
+  <button class="voicebtn" id="storyVoiceBtn" onclick="toggleStoryVoice()">🔊 Read Story</button>
+</div>
+</div><div id="choices" class="choices"></div><div id="ending" class="ending hidden"></div><div id="thanks" class="thanks hidden">Thank You For Playing!</div></main></section>
+<script>
+const pages={
+1:{text:'You are walking along one night with your flashlight, a book bag with treats in it and your phone. Mom texted you, “Be home by 11:30 honey XOXO”, it’s 10:30. You keep walking and you stumble across an abandoned hotel. You still have an hour, you tell yourself.',choices:[['Explore what lies inside the abandoned hotel','2'],['Leave and go home','3']]},
+2:{text:'You decide to explore the hotel, seeing what was once a nice packed lobby that is now covered in dust. You explore deeper and find an old chest covered in dust and weeds surrounding it. You open the chest and find a note that says:\n“I have hidden gold somewhere here, take my clues and follow them to the treasure.”',choices:[['Follow the clues','4'],['Ignore the clues','5']]},
+3:{text:'You decide to leave and just go home. While walking away from the private property a security guard starts chasing you. You sprint as hard as you caan out of the property. While running your foot falls asleep and it slips and you fall. You get back up but the security gaurd has gotton closer. You make it a few more steps before your body collaspes. The security gaurd puts you in handcuffs and you get arrested for trespassing privite property.',end:true},
+4:{text:'You decide to follow the clues and go deeper into the hotel. While following the clues you go into rooms that go to hallways, and hallways that go to rooms, it’s like a maze. You are on the last clue and hear small, faint, echoing voices. You think it’s just your mind playing games on you. In a room to your right you see something glowing under the closed door. You open the doors and see the chest. While opening the chest you feel a light tap on your shoulder. You turn around and see a group of gangsters standing behind you. You run away and in one of the halls you see a 2x4.',choices:[['Pick up the 2x4 and fight back','6'],['Leave the 2x4 and find an exit','7']]},
+5:{text:'You decide to leave the hotel and think it’s sketchy in there. You turn around and start walking away. You walk back down the same hallway you got there by and see a weird silhouette standing still at the end of the hallway. He slowly starts walking towards you and then starts sprinting to you. You run away and find a hiding spot. You hide there for a good 30 minutes and think the coast is clear so you leave very carefully. While leaving your hiding spot you spot another chest.',choices:[['Sneak over to the chest and open it unnoticed','8'],['Ignore the chest and find an exit','9']]},
+6:{text:'You decide to pick up the 2x4 and fight back against the gang members. You sprint as hard as you can towards the gang members and pick up the soggy 2x4 that has nails.. The first gang member rushes towards you and you knock him out cold. One after another they come and each one gets knocked out.',choices:[['Leave and find an exit','10'],['Go back to the chest','11']]},
+7:{text:'You decide to leave the 2x4 and find an exit. Going through twisty turns and weird hallways, you look behind and see them getting close. While looking behind you, you trip and fall. You get up and the gang members grab your hood and tackle you to the ground. They stab and hit you till you bleed out and die.',end:true},
+8:{text:'You see another chest and wonder, “Maybe this chest has gold in it.” You try to sneak to the chest unnoticed. You make it to the chest inside the stuff and open it. Your eyes open wide as they can and stare in disbelief. There’s bars and coins of pure gold with 100$ bills. Inside of the chest is a huge bag to put all the gold and bills in. You try and find your way out of the hotel and find the exit. You get home to fresh cookies, with a happy mom and a million dollars richer.',end:true,win:true},
+9:{text:'You decide to ignore the chest and leave the creepy hotel. While trying to leave you keep getting this creepy feeling that somebody or someone is watching you. You start hearing footsteps behind you so you turn around. The silhouette you saw earlier is now chasing you so you run. You keep running for about 5 minutes until you see the silhoutte again, he turns around and starts chasing you. You try to run but its to late. He has caught up to you and grabs you. He says this is the end and punches you over again. You try to fight back but your body is to weak. He ends up Killing you.',end:true},
+10:{text:'You decide to leave the hotel and call the police. You try to find the exit knowing that any moment the gangsters could wake up and find you. You find the exit and leave, but a security guard sees you. You run towards him to tell him what happened in there but he doesn’t believe you. You tell him about the treasure, the gangsters and all the clues. He stil doesnt believe you and he says "If i go in the hotel will you stop saying weird stuff?" \n You tell him not to go in but he doesnt listen. 1 week later your the main suspect of a murder case.',end:true},
+11:{text:'You decide to go back to the chest and see what’s in it. You find the chest and see what’s inside it. Your eyes widen while opening the chest. There’s gold coins, gold bars and 100$ bills. You shed a tear, realizing how rich you just got. Inside of the chest is also a big bag to carry the gold and bills inside. You pack everything in the bag, it’s a perfect fit. You leave the hotel unnoticed and leave a million dollars richer.',end:true,win:true}
+};
+let current='1',history=[];
+function showWarning(){stopSpeech();document.getElementById('intro').style.display='none';document.getElementById('warnScreen').style.display='flex';}
+function continueToStory(){stopSpeech();document.getElementById('warnScreen').style.display='none';document.getElementById('story').style.display='block';startStorm();render('1')}
+let stormTimer=null,stormAudio=null;
+function startStorm(){if(stormTimer)return;makeRain();stormTimer=setInterval(()=>{const flash=document.getElementById('lightning'),bolt=document.getElementById('bolt');flash.classList.remove('flash');bolt.classList.remove('flashbolt');void flash.offsetWidth;flash.classList.add('flash');bolt.classList.add('flashbolt');playThunder();},Math.random()*5000+6500);}
+function makeRain(){const layer=document.getElementById('rainLayer');if(!layer||layer.dataset.ready)return;layer.dataset.ready='1';for(let i=0;i<170;i++){const d=document.createElement('i');d.className='raindrop';d.style.left=Math.random()*100+'%';d.style.animationDuration=(.55+Math.random()*1.25)+'s';d.style.animationDelay=(-Math.random()*2)+'s';d.style.setProperty('--drift',(Math.random()*90+25)+'px');d.style.opacity=(.25+Math.random()*.7).toFixed(2);layer.appendChild(d);}}
+function playThunder(){try{const ctx=stormAudio||(stormAudio=new (window.AudioContext||window.webkitAudioContext)());if(ctx.state==='suspended')ctx.resume();const duration=1.6,buffer=ctx.createBuffer(1,ctx.sampleRate*duration,ctx.sampleRate),data=buffer.getChannelData(0);for(let i=0;i<data.length;i++){const fade=Math.exp(-i/(ctx.sampleRate*.55));data[i]=(Math.random()*2-1)*fade;}const src=ctx.createBufferSource();src.buffer=buffer;const filter=ctx.createBiquadFilter();filter.type='lowpass';filter.frequency.value=380;const gain=ctx.createGain();gain.gain.value=.23;src.connect(filter);filter.connect(gain);gain.connect(ctx.destination);src.start();}catch(e){/* audio is optional */}}
+function speakText(text){if(!('speechSynthesis' in window)){alert('Text-to-speech is not supported in this browser.');return;}speechSynthesis.cancel();const utterance=new SpeechSynthesisUtterance(text);utterance.rate=0.95;utterance.pitch=0.9;utterance.lang='en-US';speechSynthesis.speak(utterance)}
+function speakStory(){speakText(document.getElementById('storyText').textContent)}
+let storyVoiceOn=false;
+function toggleStoryVoice(){const b=document.getElementById('storyVoiceBtn');if(storyVoiceOn){stopSpeech();storyVoiceOn=false;b.textContent='🔊 Read Story';}else{storyVoiceOn=true;b.textContent='⏹ Stop Voice';speakStory();if('speechSynthesis' in window){speechSynthesis.onend=()=>{storyVoiceOn=false;b.textContent='🔊 Read Story';};}}}
+function stopSpeech(){if('speechSynthesis' in window)speechSynthesis.cancel();storyVoiceOn=false;const b=document.getElementById('storyVoiceBtn');if(b)b.textContent='🔊 Read Story'}
+
+// Each page can have MAXIMUM ONE picture.
+// Put the image files in the SAME folder as this HTML file.
+const pagePictures={
+  1:'page1.jpg',
+  2:'page2.jpg',
+  3:'page3.jpg',
+  4:'page4.jpg',
+  5:'page5.jpg',
+  6:'page6.jpg',
+  7:'page7.jpg',
+  8:'page8.jpg',
+  9:'page9.jpg',
+  10:'page10.jpg',
+  11:'page11.jpg'
+};
+
+function showPagePicture(id){
+  const img=document.getElementById('pagePicture');
+  const placeholder=document.getElementById('picturePlaceholder');
+  const filename=pagePictures[id];
+
+  // Always hide both first
+  img.classList.remove('visible');
+  placeholder.classList.remove('visible');
+  img.removeAttribute('src');
+  img.onload=null;
+  img.onerror=null;
+
+  if(!filename){
+    placeholder.textContent='No picture assigned to this page';
+    placeholder.classList.add('visible');
+    return;
+  }
+
+  placeholder.textContent='Add '+filename+' beside this HTML file';
+
+  img.onload=function(){
+    img.classList.add('visible');
+    placeholder.classList.remove('visible');
+  };
+
+  img.onerror=function(){
+    img.classList.remove('visible');
+    img.removeAttribute('src');
+    placeholder.textContent='Image not found: '+filename;
+    placeholder.classList.add('visible');
+  };
+
+  img.src=filename;
+
+  // Extra safety for already-cached images
+  if(img.complete && img.naturalWidth>0){
+    img.onload();
+  }
+}
+
+function render(id){stopSpeech();current=id;const p=pages[id];document.getElementById('pageNum').textContent='Page '+id;document.getElementById('storyText').textContent=p.text;showPagePicture(id);const choices=document.getElementById('choices');choices.innerHTML='';document.getElementById('ending').classList.add('hidden');document.getElementById('thanks').classList.add('hidden');if(p.choices){p.choices.forEach(([label,next])=>addChoice(label,next));}if(p.end){document.getElementById('ending').textContent=p.win?'YOU WIN!':'THE END';document.getElementById('ending').classList.remove('hidden');document.getElementById('thanks').classList.remove('hidden');}}
+function addChoice(label,next){const b=document.createElement('button');b.className='choice';b.textContent=label;b.onclick=()=>{history.push(current);render(next)};document.getElementById('choices').appendChild(b)}
+function goBack(){stopSpeech();if(history.length){render(history.pop())}else{document.getElementById('story').style.display='none';document.getElementById('intro').style.display='flex'}}
+</script></body></html>
